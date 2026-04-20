@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan QR Code</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">📱 Scan Me</div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div id="qrSection" class="glass-card" style="text-align: center; max-width: 400px; margin: 0 auto;">
+            <h2>📱 Scan This QR Code</h2>
+            <p style="margin-bottom: 2rem;">Scan to reveal a special message!</p>
+            
+            <div class="qr-container">
+                <div id="qrcode" class="qr-code"></div>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">Use your phone camera to scan</p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>This website is for entertainment and prank purposes only. No real money transactions occur.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Extract ID from path
+            const path = window.location.pathname;
+            const pathParts = path.split("/qr-display/");
+            let id = null;
+            
+            if (pathParts.length > 1) {
+                id = pathParts[1].split("?")[0];
+            }
+            
+            if (!id) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Extract query params
+            const params = new URLSearchParams(window.location.search);
+            const msg = params.get('msg');
+            const type = params.get('type');
+            
+            if (!msg || !type) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Generate prank link that points to p.html
+            const prankLink = `${window.location.origin}/p/${id}?msg=${msg}&type=${type}`;
+            
+            // Generate QR code
+            const qrContainer = document.getElementById('qrcode');
+            QRCode.toCanvas(prankLink, { width: 250, margin: 2 }, function(error, canvas) {
+                if (error) {
+                    showToast('Error generating QR code', 'error');
+                    return;
+                }
+                qrContainer.appendChild(canvas);
+            });
+        });
+    </script>
+</body>
+</html>
